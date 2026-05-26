@@ -75,42 +75,42 @@ export function NotesCard({ items, onChange, filter }: Props) {
         <DashboardCard
             title={active ? 'Editing Note' : 'Notes'}
             icon={<FileText size={14} />}
-            accent="#F59E0B"
+            accent="#d4b483"
             showPlusIcon={!active}
             onPlus={addNote}
             rightSlot={
                 active ? (
                     <button
                         onClick={() => setActiveId(null)}
-                        className="text-xs text-[#A0A0B0] hover:text-white flex items-center gap-1 px-2 py-1 rounded hover:bg-[#1F2235]"
+                        className="text-xs text-[#778da9] hover:text-[#e0e1dd] flex items-center gap-1 px-2 py-1 rounded hover:bg-[#415a77]"
                     >
                         <ChevronLeft size={12} /> Back
                     </button>
                 ) : (
-                    <span className="text-[10px] font-mono text-[#A0A0B0]">{items.length}</span>
+                    <span className="text-[10px] font-mono text-[#778da9]">{items.length}</span>
                 )
             }
             bodyClassName="flex flex-col"
         >
             {active ? (
-                <div className="flex flex-col gap-2 h-full">
+                <div className="flex flex-col gap-2 h-full rounded-lg border border-[#d4b483]/35 bg-[#d4b483]/8 p-2">
                     <input
                         value={active.title}
                         onChange={(e) => updateActive({ title: e.target.value })}
                         placeholder="Title"
-                        className="bg-transparent text-white text-base font-semibold focus:outline-none border-b border-[#1F2235] pb-2"
+                        className="bg-transparent text-[#e0e1dd] text-base font-semibold focus:outline-none border-b border-[#415a77] pb-2"
                     />
                     <textarea
                         value={active.body}
                         onChange={(e) => updateActive({ body: e.target.value })}
                         placeholder="Write your thoughts, ideas, todos..."
-                        className="bg-[#0B1020] text-white text-sm rounded-lg p-3 focus:outline-none border border-[#1F2235] focus:border-[#F59E0B] min-h-[180px] resize-none leading-relaxed"
+                        className="bg-[#1b263b] text-[#e0e1dd] text-sm rounded-lg p-3 focus:outline-none border border-[#415a77] focus:border-[#778da9] min-h-[180px] resize-none leading-relaxed"
                     />
-                    <div className="flex justify-between items-center text-[11px] text-[#6A6A78]">
+                    <div className="flex justify-between items-center text-[11px] text-[#415a77]">
                         <span>Saved {timeAgo(active.updatedAt)}</span>
                         <button
                             onClick={() => remove(active.id)}
-                            className="text-red-400 hover:text-red-300 flex items-center gap-1"
+                            className="text-[#c38d94] hover:text-[#e7c9cd] flex items-center gap-1"
                         >
                             <Trash2 size={11} /> Delete
                         </button>
@@ -122,18 +122,18 @@ export function NotesCard({ items, onChange, filter }: Props) {
                         <button
                             key={n.id}
                             onClick={() => setActiveId(n.id)}
-                            className="w-full text-left group rounded-lg px-2 py-2 hover:bg-[#0F1428] transition-colors border border-transparent hover:border-[#1F2235]"
+                            className="w-full text-left group rounded-lg px-2 py-2 hover:bg-[#1b263b] transition-colors border border-transparent hover:border-[#415a77]"
                         >
                             <div className="flex items-center justify-between gap-2">
-                                <span className="text-sm text-white truncate flex-1">
+                                <span className="text-sm text-[#e0e1dd] truncate flex-1">
                                     {n.title || 'Untitled'}
                                 </span>
-                                <span className="text-[10px] text-[#6A6A78] font-mono shrink-0">
+                                <span className="text-[10px] text-[#415a77] font-mono shrink-0">
                                     {timeAgo(n.updatedAt)}
                                 </span>
                             </div>
                             {n.body && (
-                                <p className="text-xs text-[#A0A0B0] line-clamp-1 mt-0.5">
+                                <p className="text-xs text-[#778da9] line-clamp-1 mt-0.5">
                                     {n.body}
                                 </p>
                             )}
@@ -142,13 +142,13 @@ export function NotesCard({ items, onChange, filter }: Props) {
                     {items.length === 0 && (
                         <button
                             onClick={addNote}
-                            className="w-full border border-dashed border-[#1F2235] hover:border-[#F59E0B] rounded-lg p-4 text-xs text-[#6A6A78] hover:text-[#F59E0B] transition-colors flex items-center justify-center gap-2"
+                            className="w-full border border-dashed border-[#d4b483]/45 hover:border-[#d4b483] rounded-lg p-4 text-xs text-[#8f7a56] hover:text-[#d4b483] transition-colors flex items-center justify-center gap-2"
                         >
                             <Plus size={14} /> Create your first note
                         </button>
                     )}
                     {items.length > 0 && filtered.length === 0 && (
-                        <p className="text-xs text-[#6A6A78] italic px-2 py-3">No matches.</p>
+                        <p className="text-xs text-[#415a77] italic px-2 py-3">No matches.</p>
                     )}
                 </div>
             )}

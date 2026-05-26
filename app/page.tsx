@@ -112,20 +112,20 @@ export default function Dashboard() {
     };
 
     return (
-        <div className="min-h-screen bg-[#030713] bg-[radial-gradient(ellipse_at_top,rgba(81,73,229,0.15),transparent_50%)] p-4 md:p-6">
+        <div className="min-h-screen bg-[#0d1b2a] bg-[radial-gradient(ellipse_at_top_left,rgba(126,168,190,0.12),transparent_40%),radial-gradient(ellipse_at_top_right,rgba(184,169,201,0.10),transparent_40%),radial-gradient(ellipse_at_bottom_left,rgba(155,193,163,0.08),transparent_35%)] p-4 md:p-6">
             <div className="max-w-7xl mx-auto">
                 <Header search={search} onSearchChange={setSearch} />
 
                 <div className="mb-4 flex justify-end gap-2">
                     <button
                         onClick={exportBackup}
-                        className="text-xs px-3 py-1.5 rounded-md bg-[#1F2235] text-white hover:bg-[#2a314a]"
+                        className="text-xs px-3 py-1.5 rounded-md border border-[#415a77] bg-[#1b263b] text-[#e0e1dd] hover:border-[#778da9] hover:bg-[#415a77] transition-colors"
                     >
                         Export backup
                     </button>
                     <button
                         onClick={() => importRef.current?.click()}
-                        className="text-xs px-3 py-1.5 rounded-md bg-[#5149E5] text-white hover:bg-[#675df0]"
+                        className="text-xs px-3 py-1.5 rounded-md bg-[#778da9] text-[#0d1b2a] hover:bg-[#e0e1dd] transition-colors font-medium"
                     >
                         Import backup
                     </button>
@@ -173,7 +173,7 @@ export default function Dashboard() {
                     <PomodoroCard onFocusSessionComplete={() => incrementFlow('pomodoro', 1)} />
                 </div>
 
-                <footer className="text-center text-[10px] text-[#6A6A78] mt-8 tracking-wider uppercase">
+                <footer className="text-center text-[10px] text-[#778da9] mt-8 tracking-wider uppercase">
                     Build, track, recover, repeat
                 </footer>
             </div>

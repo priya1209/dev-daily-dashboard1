@@ -20,7 +20,7 @@ export function DashboardCard({
     title,
     children,
     icon,
-    accent = '#5149E5',
+    accent = '#778da9',
     showEditIcon = false,
     showPlusIcon = false,
     onEdit,
@@ -30,23 +30,35 @@ export function DashboardCard({
 }: DashboardCardProps) {
     return (
         <div
-            className="relative bg-gradient-to-br from-[#0B1020]/90 to-[#070B17]/90 border border-[#1F2235] rounded-xl shadow-[0_8px_30px_-12px_rgba(81,73,229,0.25)] hover:border-[#2D2D3A] transition-colors h-full flex flex-col backdrop-blur"
+            className="relative overflow-hidden bg-gradient-to-b from-[#22324a]/95 via-[#1b263b]/92 to-[#0d1b2a]/95 rounded-xl shadow-[0_18px_40px_-28px_rgba(13,27,42,0.95)] transition-all duration-300 h-full flex flex-col backdrop-blur group/card"
+            style={{
+                border: `1px solid ${accent}40`,
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.borderColor = `${accent}80`)}
+            onMouseLeave={(e) => (e.currentTarget.style.borderColor = `${accent}40`)}
         >
             <div
-                className="absolute top-0 left-4 right-4 h-px"
-                style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
+                className="absolute top-0 left-0 right-0 h-[2px]"
+                style={{ background: `linear-gradient(90deg, transparent 5%, ${accent}90 50%, transparent 95%)` }}
             />
-            <div className="flex justify-between items-center px-4 py-3 border-b border-[#1F2235]">
+            <div
+                className="flex justify-between items-center px-4 py-3 bg-[#0d1b2a]/20"
+                style={{ borderBottom: `1px solid ${accent}25` }}
+            >
                 <div className="flex items-center gap-2">
                     {icon && (
                         <span
                             className="flex items-center justify-center w-6 h-6 rounded-md"
-                            style={{ backgroundColor: `${accent}22`, color: accent }}
+                            style={{
+                                backgroundColor: `${accent}1f`,
+                                boxShadow: `inset 0 0 0 1px ${accent}2f`,
+                                color: accent,
+                            }}
                         >
                             {icon}
                         </span>
                     )}
-                    <h3 className="text-xs font-semibold text-[#A0A0B0] uppercase tracking-[0.12em]">
+                    <h3 className="text-xs font-semibold text-[#e0e1dd] uppercase tracking-[0.12em]">
                         {title}
                     </h3>
                 </div>
@@ -56,7 +68,7 @@ export function DashboardCard({
                         <button
                             onClick={onPlus}
                             aria-label="Add"
-                            className="text-[#A0A0B0] hover:text-white transition-colors p-1 rounded hover:bg-[#1F2235]"
+                            className="text-[#778da9] hover:text-[#e0e1dd] transition-colors p-1 rounded hover:bg-[#415a77]"
                         >
                             <Plus size={14} />
                         </button>
@@ -65,7 +77,7 @@ export function DashboardCard({
                         <button
                             onClick={onEdit}
                             aria-label="Edit"
-                            className="text-[#A0A0B0] hover:text-white transition-colors p-1 rounded hover:bg-[#1F2235]"
+                            className="text-[#778da9] hover:text-[#e0e1dd] transition-colors p-1 rounded hover:bg-[#415a77]"
                         >
                             <Edit2 size={14} />
                         </button>
@@ -85,8 +97,8 @@ interface CommandItemProps {
 export function CommandItem({ title, command }: CommandItemProps) {
     return (
         <div className="py-2">
-            <div className="text-sm font-medium text-white">{title}</div>
-            <div className="text-xs text-[#A0A0B0] font-mono bg-[#2D2D3A] px-2 py-1 rounded mt-1">
+            <div className="text-sm font-medium text-[#e0e1dd]">{title}</div>
+            <div className="text-xs text-[#778da9] font-mono bg-[#1b263b] border border-[#415a77] px-2 py-1 rounded mt-1">
                 {command}
             </div>
         </div>

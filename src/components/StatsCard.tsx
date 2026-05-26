@@ -34,37 +34,37 @@ export function StatsCard({ focusTotal, focusDone, notes, links, snippets, strea
             label: 'Focus done',
             value: `${focusDone}/${focusTotal}`,
             icon: <CheckCircle2 size={14} />,
-            color: '#5149E5',
+            color: '#9bc1a3',
         },
         {
             label: 'Completion',
             value: `${pct}%`,
             icon: <Target size={14} />,
-            color: '#8B5CF6',
+            color: '#778da9',
         },
         {
             label: 'Notes',
             value: notes,
             icon: <FileText size={14} />,
-            color: '#F59E0B',
+            color: '#778da9',
         },
         {
             label: 'Links',
             value: links,
             icon: <Link2 size={14} />,
-            color: '#06B6D4',
+            color: '#778da9',
         },
         {
             label: 'Snippets',
             value: snippets,
             icon: <Activity size={14} />,
-            color: '#10B981',
+            color: '#778da9',
         },
         {
             label: 'Flow today',
             value: todayScore,
             icon: <Activity size={14} />,
-            color: '#22C55E',
+            color: '#9bc1a3',
         },
     ];
 
@@ -79,20 +79,20 @@ export function StatsCard({ focusTotal, focusDone, notes, links, snippets, strea
 
     const max = Math.max(1, ...days.map((d) => d.score));
     const colorFor = (score: number) => {
-        if (score <= 0) return '#1F2937';
+        if (score <= 0) return '#0d1b2a';
         const intensity = score / max;
-        if (intensity < 0.34) return '#14532D';
-        if (intensity < 0.67) return '#16A34A';
-        return '#22C55E';
+        if (intensity < 0.34) return '#1b263b';
+        if (intensity < 0.67) return '#5d7b69';
+        return '#9bc1a3';
     };
 
     return (
-        <DashboardCard title="Quick Stats" icon={<Activity size={14} />} accent="#8B5CF6">
+        <DashboardCard title="Quick Stats" icon={<Activity size={14} />} accent="#b8a9c9">
             <div className="grid grid-cols-2 gap-2 mb-3">
                 {stats.map((s) => (
                     <div
                         key={s.label}
-                        className="rounded-lg border border-[#1F2235] bg-[#0B1020]/60 px-3 py-2 flex items-center gap-2"
+                        className="rounded-lg border border-[#87a6b5]/38 bg-[#87a6b5]/10 px-3 py-2 flex items-center gap-2"
                     >
                         <span
                             className="flex items-center justify-center w-7 h-7 rounded-md shrink-0"
@@ -101,19 +101,19 @@ export function StatsCard({ focusTotal, focusDone, notes, links, snippets, strea
                             {s.icon}
                         </span>
                         <div className="flex flex-col min-w-0">
-                            <span className="text-[10px] uppercase tracking-wide text-[#6A6A78] truncate">
+                            <span className="text-[10px] uppercase tracking-wide text-[#778da9] truncate">
                                 {s.label}
                             </span>
-                            <span className="text-sm font-semibold text-white tabular-nums">
+                            <span className="text-sm font-semibold text-[#e0e1dd] tabular-nums">
                                 {s.value}
                             </span>
                         </div>
                     </div>
                 ))}
             </div>
-            <div className="rounded-lg border border-[#1F2235] bg-[#0B1020]/60 p-3">
+            <div className="rounded-lg border border-[#87a6b5]/42 bg-[#87a6b5]/12 p-3">
                 <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] uppercase tracking-wide text-[#6A6A78]">
+                    <span className="text-[10px] uppercase tracking-wide text-[#778da9]">
                         Flow streak (last 28 days)
                     </span>
                 </div>
@@ -122,7 +122,7 @@ export function StatsCard({ focusTotal, focusDone, notes, links, snippets, strea
                         <div
                             key={d.key}
                             title={`${d.key}: ${d.score}`}
-                            className="w-3 h-3 rounded-[3px] border border-[#0f172a]"
+                            className="w-3 h-3 rounded-[3px] border border-[#0d1b2a]"
                             style={{ backgroundColor: colorFor(d.score) }}
                         />
                     ))}

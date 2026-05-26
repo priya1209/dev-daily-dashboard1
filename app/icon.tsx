@@ -17,11 +17,11 @@ export default function Icon() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: 'linear-gradient(135deg, #030713 0%, #11162a 100%)',
+                    background: 'linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%)',
                     borderRadius: 16,
-                    border: '3px solid #5149E5',
+                    border: '3px solid #778da9',
                     position: 'relative',
-                    color: 'white',
+                    color: '#e0e1dd',
                     fontFamily:
                         'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace',
                 }}
@@ -34,8 +34,8 @@ export default function Icon() {
                         width: 10,
                         height: 10,
                         borderRadius: 9999,
-                        background: '#22C55E',
-                        boxShadow: '0 0 10px rgba(34, 197, 94, 0.7)',
+                        background: '#e0e1dd',
+                        boxShadow: '0 0 10px rgba(224, 225, 221, 0.7)',
                     }}
                 />
                 <div
@@ -46,8 +46,8 @@ export default function Icon() {
                         width: 42,
                         height: 42,
                         borderRadius: 12,
-                        background: 'rgba(81, 73, 229, 0.18)',
-                        boxShadow: 'inset 0 0 0 1px rgba(139, 92, 246, 0.35)',
+                        background: 'rgba(119, 141, 169, 0.22)',
+                        boxShadow: 'inset 0 0 0 1px rgba(224, 225, 221, 0.35)',
                         fontSize: 22,
                         fontWeight: 700,
                         letterSpacing: '-0.08em',

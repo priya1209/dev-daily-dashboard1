@@ -103,7 +103,7 @@ export function PomodoroCard({ onFocusSessionComplete }: PomodoroCardProps) {
     const secs = remaining % 60;
     const total = DURATIONS[mode];
     const pct = ((total - remaining) / total) * 100;
-    const accent = mode === 'focus' ? '#EF4444' : '#10B981';
+    const accent = mode === 'focus' ? '#c38d94' : '#9bc1a3';
 
     return (
         <DashboardCard title="Pomodoro" icon={<Timer size={14} />} accent={accent}>
@@ -113,34 +113,39 @@ export function PomodoroCard({ onFocusSessionComplete }: PomodoroCardProps) {
                         onClick={requestPermission}
                         disabled={notificationPermission === 'granted'}
                         className={`text-[10px] px-2 py-1 rounded border flex items-center gap-1 ${notificationPermission === 'granted'
-                                ? 'border-emerald-500/40 text-emerald-400 cursor-default'
-                                : 'border-[#2D2D3A] text-[#A0A0B0] hover:text-white'
+                                ? 'border-[#9bc1a3]/50 text-[#cfe0d2] bg-[#9bc1a3]/10 cursor-default'
+                                : 'border-[#415a77] text-[#778da9] hover:text-[#e0e1dd]'
                             }`}
                     >
                         <Bell size={11} />
                         {notificationPermission === 'granted' ? 'Notifications on' : 'Enable notifications'}
                     </button>
                 </div>
-                <div className="flex gap-1 bg-[#0B1020] border border-[#1F2235] rounded-lg p-0.5 text-[11px]">
+                <div
+                    className={`flex gap-1 rounded-lg p-0.5 text-[11px] border ${mode === 'focus'
+                            ? 'bg-[#c38d94]/10 border-[#c38d94]/45'
+                            : 'bg-[#9bc1a3]/10 border-[#9bc1a3]/45'
+                        }`}
+                >
                     <button
                         onClick={() => switchMode('focus')}
-                        className={`px-3 py-1 rounded ${mode === 'focus' ? 'bg-[#EF4444]/20 text-[#FCA5A5]' : 'text-[#A0A0B0] hover:text-white'}`}
+                        className={`px-3 py-1 rounded transition-colors ${mode === 'focus' ? 'bg-[#c38d94]/18 text-[#e7c9cd]' : 'text-[#778da9] hover:text-[#e0e1dd]'}`}
                     >
                         Focus
                     </button>
                     <button
                         onClick={() => switchMode('break')}
-                        className={`px-3 py-1 rounded ${mode === 'break' ? 'bg-[#10B981]/20 text-emerald-300' : 'text-[#A0A0B0] hover:text-white'}`}
+                        className={`px-3 py-1 rounded transition-colors ${mode === 'break' ? 'bg-[#9bc1a3]/18 text-[#cfe0d2]' : 'text-[#778da9] hover:text-[#e0e1dd]'}`}
                     >
                         Break
                     </button>
                 </div>
 
-                <div className="text-4xl font-light tabular-nums text-white tracking-wider">
+                <div className="text-4xl font-light tabular-nums text-[#e0e1dd] tracking-wider">
                     {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
                 </div>
 
-                <div className="w-full h-1 bg-[#1F2235] rounded-full overflow-hidden">
+                <div className="w-full h-1 bg-[#415a77] rounded-full overflow-hidden">
                     <div
                         className="h-full transition-all duration-500"
                         style={{ width: `${pct}%`, backgroundColor: accent }}
@@ -150,20 +155,20 @@ export function PomodoroCard({ onFocusSessionComplete }: PomodoroCardProps) {
                 <div className="flex gap-2">
                     <button
                         onClick={() => setRunning((r) => !r)}
-                        className="flex items-center gap-1 bg-gradient-to-r from-[#5149E5] to-[#8B5CF6] text-white px-3 py-1.5 rounded text-xs font-medium"
+                        className="flex items-center gap-1 bg-gradient-to-r from-[#415a77] to-[#778da9] text-[#e0e1dd] px-3 py-1.5 rounded text-xs font-medium"
                     >
                         {running ? <Pause size={12} /> : <Play size={12} />}
                         {running ? 'Pause' : 'Start'}
                     </button>
                     <button
                         onClick={reset}
-                        className="flex items-center gap-1 bg-[#1F2235] text-white px-3 py-1.5 rounded text-xs"
+                        className="flex items-center gap-1 bg-[#415a77] text-[#e0e1dd] px-3 py-1.5 rounded text-xs"
                     >
                         <RotateCcw size={12} /> Reset
                     </button>
                 </div>
 
-                <span className="text-[10px] text-[#6A6A78] uppercase tracking-wider">
+                <span className="text-[10px] text-[#778da9] uppercase tracking-wider">
                     Completed sessions: {sessions}
                 </span>
             </div>

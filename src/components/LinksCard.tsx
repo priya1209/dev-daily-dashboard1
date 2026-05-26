@@ -23,6 +23,17 @@ function normalizeUrl(u: string) {
     return `https://${u}`;
 }
 
+function getValidUrl(u: string) {
+    try {
+        const normalized = normalizeUrl(u.trim());
+        const parsed = new URL(normalized);
+        if (!/^https?:$/i.test(parsed.protocol)) return null;
+        return parsed.toString();
+    } catch {
+        return null;
+    }
+}
+
 function faviconFor(url: string) {
     try {
         const u = new URL(normalizeUrl(url));
@@ -44,9 +55,11 @@ export function LinksCard({ items, onChange, filter }: Props) {
     const [adding, setAdding] = useState(false);
     const [name, setName] = useState('');
     const [url, setUrl] = useState('');
+    const [urlError, setUrlError] = useState('');
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editName, setEditName] = useState('');
     const [editUrl, setEditUrl] = useState('');
+    const [editUrlError, setEditUrlError] = useState('');
 
     const filtered = filter
         ? items.filter(
@@ -58,15 +71,23 @@ export function LinksCard({ items, onChange, filter }: Props) {
     const sorted = [...filtered].sort(
         (a, b) => Number(!!b.favorite) - Number(!!a.favorite),
     );
+    const canAdd = Boolean(name.trim() && getValidUrl(url));
+    const canSaveEdit = Boolean(editName.trim() && getValidUrl(editUrl));
 
     const add = () => {
         if (!name.trim() || !url.trim()) return;
+        const validUrl = getValidUrl(url);
+        if (!validUrl) {
+            setUrlError('Enter valid http/https link');
+            return;
+        }
         onChange([
             ...items,
-            { id: crypto.randomUUID(), name: name.trim(), url: normalizeUrl(url.trim()) },
+            { id: crypto.randomUUID(), name: name.trim(), url: validUrl },
         ]);
         setName('');
         setUrl('');
+        setUrlError('');
         setAdding(false);
     };
 
@@ -76,48 +97,77 @@ export function LinksCard({ items, onChange, filter }: Props) {
 
     const saveEdit = () => {
         if (!editingId || !editName.trim() || !editUrl.trim()) return;
+        const validUrl = getValidUrl(editUrl);
+        if (!validUrl) {
+            setEditUrlError('Enter valid http/https link');
+            return;
+        }
         onChange(
             items.map((i) =>
                 i.id === editingId
-                    ? { ...i, name: editName.trim(), url: normalizeUrl(editUrl.trim()) }
+                    ? { ...i, name: editName.trim(), url: validUrl }
                     : i,
             ),
         );
         setEditingId(null);
+        setEditUrlError('');
     };
 
     return (
         <DashboardCard
             title="Important Links"
             icon={<Link2 size={14} />}
-            accent="#06B6D4"
+            accent="#8fa5c4"
             showPlusIcon
             onPlus={() => setAdding(true)}
             rightSlot={
-                <span className="text-[10px] font-mono text-[#A0A0B0]">{items.length}</span>
+                <span className="text-[10px] font-mono text-[#778da9]">{items.length}</span>
             }
         >
             <div className="space-y-1.5 max-h-[280px] overflow-y-auto pr-1">
                 {sorted.map((item) =>
                     editingId === item.id ? (
-                        <div key={item.id} className="flex flex-col gap-1 p-2 rounded-lg bg-[#0F1428]">
+                        <div key={item.id} className="flex flex-col gap-1 p-2 rounded-lg border border-[#8fa5c4]/40 bg-[#8fa5c4]/10">
                             <input
                                 value={editName}
                                 onChange={(e) => setEditName(e.target.value)}
                                 placeholder="Name"
-                                className="bg-[#0B1020] text-white px-2 py-1 rounded text-sm border border-[#06B6D4] focus:outline-none"
+                                className="bg-[#1b263b] text-[#e0e1dd] px-2 py-1 rounded text-sm border border-[#778da9] focus:outline-none"
                             />
                             <input
                                 value={editUrl}
-                                onChange={(e) => setEditUrl(e.target.value)}
+                                onChange={(e) => {
+                                    const next = e.target.value;
+                                    setEditUrl(next);
+                                    if (editUrlError) {
+                                        setEditUrlError(getValidUrl(next) ? '' : 'Enter valid http/https link');
+                                    }
+                                }}
+                                onKeyDown={(e) => e.key === 'Enter' && saveEdit()}
                                 placeholder="https://..."
-                                className="bg-[#0B1020] text-white px-2 py-1 rounded text-sm border border-[#1F2235] focus:outline-none focus:border-[#06B6D4]"
+                                className={`bg-[#1b263b] text-[#e0e1dd] px-2 py-1 rounded text-sm border focus:outline-none ${editUrlError ? 'border-[#c38d94] focus:border-[#c38d94]' : 'border-[#415a77] focus:border-[#778da9]'}`}
                             />
+                            {editUrlError && (
+                                <p className="text-[10px] text-[#e7c9cd]">{editUrlError}</p>
+                            )}
                             <div className="flex gap-2 justify-end">
-                                <button onClick={saveEdit} className="text-emerald-400 hover:text-emerald-300">
+                                <button
+                                    onClick={saveEdit}
+                                    disabled={!canSaveEdit}
+                                    className={`rounded-md px-2 py-1 transition-colors ${canSaveEdit
+                                            ? 'bg-[#5d7b69] text-[#cfe0d2] hover:bg-[#9bc1a3] hover:text-[#0d1b2a]'
+                                            : 'bg-[#415a77] text-[#778da9] cursor-not-allowed'
+                                        }`}
+                                >
                                     <Check size={14} />
                                 </button>
-                                <button onClick={() => setEditingId(null)} className="text-red-400 hover:text-red-300">
+                                <button
+                                    onClick={() => {
+                                        setEditingId(null);
+                                        setEditUrlError('');
+                                    }}
+                                    className="text-[#c38d94] hover:text-[#e7c9cd]"
+                                >
                                     <X size={14} />
                                 </button>
                             </div>
@@ -125,7 +175,7 @@ export function LinksCard({ items, onChange, filter }: Props) {
                     ) : (
                         <div
                             key={item.id}
-                            className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-[#0F1428] transition-colors"
+                            className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-[#1b263b] transition-colors"
                         >
                             {faviconFor(item.url) ? (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -138,27 +188,27 @@ export function LinksCard({ items, onChange, filter }: Props) {
                                     }}
                                 />
                             ) : (
-                                <Bookmark size={14} className="text-[#06B6D4]" />
+                                <Bookmark size={14} className="text-[#778da9]" />
                             )}
                             <a
-                                href={normalizeUrl(item.url)}
+                                href={getValidUrl(item.url) ?? '#'}
                                 target="_blank"
                                 rel="noreferrer noopener"
                                 className="flex-1 flex flex-col min-w-0"
                             >
-                                <span className="text-sm text-white truncate group-hover:text-[#06B6D4] transition-colors">
+                                <span className="text-sm text-[#e0e1dd] truncate group-hover:text-[#778da9] transition-colors">
                                     {item.name}
                                 </span>
-                                <span className="text-[10px] text-[#6A6A78] truncate font-mono">
+                                <span className="text-[10px] text-[#415a77] truncate font-mono">
                                     {hostFor(item.url)}
                                 </span>
                             </a>
                             <button
                                 onClick={() => toggleFav(item.id)}
-                                className="text-[#A0A0B0] hover:text-yellow-400 p-1 rounded hover:bg-[#1F2235]"
+                                className={`p-1 rounded transition-colors ${item.favorite ? 'text-[#d4b483]' : 'text-[#778da9] hover:text-[#d4b483]'} hover:bg-[#415a77]`}
                                 aria-label="favorite"
                             >
-                                <Star size={12} fill={item.favorite ? '#FACC15' : 'transparent'} color={item.favorite ? '#FACC15' : 'currentColor'} />
+                                <Star size={12} fill={item.favorite ? '#d4b483' : 'transparent'} color={item.favorite ? '#d4b483' : 'currentColor'} />
                             </button>
                             <div className="opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
                                 <button
@@ -166,22 +216,23 @@ export function LinksCard({ items, onChange, filter }: Props) {
                                         setEditingId(item.id);
                                         setEditName(item.name);
                                         setEditUrl(item.url);
+                                        setEditUrlError('');
                                     }}
-                                    className="text-[#A0A0B0] hover:text-white p-1 rounded hover:bg-[#1F2235]"
+                                    className="text-[#778da9] hover:text-[#e0e1dd] p-1 rounded hover:bg-[#415a77]"
                                 >
                                     <Pencil size={12} />
                                 </button>
                                 <a
-                                    href={normalizeUrl(item.url)}
+                                    href={getValidUrl(item.url) ?? '#'}
                                     target="_blank"
                                     rel="noreferrer noopener"
-                                    className="text-[#A0A0B0] hover:text-white p-1 rounded hover:bg-[#1F2235]"
+                                    className="text-[#778da9] hover:text-[#e0e1dd] p-1 rounded hover:bg-[#415a77]"
                                 >
                                     <ExternalLink size={12} />
                                 </a>
                                 <button
                                     onClick={() => remove(item.id)}
-                                    className="text-[#A0A0B0] hover:text-red-400 p-1 rounded hover:bg-[#1F2235]"
+                                    className="text-[#778da9] hover:text-[#e7c9cd] p-1 rounded hover:bg-[#415a77]"
                                 >
                                     <Trash2 size={12} />
                                 </button>
@@ -191,29 +242,42 @@ export function LinksCard({ items, onChange, filter }: Props) {
                 )}
 
                 {items.length === 0 && !adding && (
-                    <p className="text-xs text-[#6A6A78] italic">No links saved. Add your most-used dev sites.</p>
+                    <p className="text-xs text-[#415a77] italic">No links saved. Add your most-used dev sites.</p>
                 )}
             </div>
 
             {adding ? (
-                <div className="mt-3 pt-3 border-t border-[#1F2235] flex flex-col gap-2">
+                <div className="mt-3 pt-3 border-t border-[#8fa5c4]/45 bg-[#8fa5c4]/8 rounded-lg px-2 pb-2 flex flex-col gap-2">
                     <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Name (e.g. GitHub)"
-                        className="bg-[#0B1020] text-white px-2 py-1.5 rounded text-sm border border-[#1F2235] focus:outline-none focus:border-[#06B6D4]"
+                        className="bg-[#1b263b] text-[#e0e1dd] px-2 py-1.5 rounded text-sm border border-[#415a77] focus:outline-none focus:border-[#778da9]"
                     />
                     <input
                         value={url}
-                        onChange={(e) => setUrl(e.target.value)}
+                        onChange={(e) => {
+                            const next = e.target.value;
+                            setUrl(next);
+                            if (urlError) {
+                                setUrlError(getValidUrl(next) ? '' : 'Enter valid http/https link');
+                            }
+                        }}
                         onKeyDown={(e) => e.key === 'Enter' && add()}
                         placeholder="https://github.com"
-                        className="bg-[#0B1020] text-white px-2 py-1.5 rounded text-sm border border-[#1F2235] focus:outline-none focus:border-[#06B6D4]"
+                        className={`bg-[#1b263b] text-[#e0e1dd] px-2 py-1.5 rounded text-sm border focus:outline-none ${urlError ? 'border-[#c38d94] focus:border-[#c38d94]' : 'border-[#415a77] focus:border-[#778da9]'}`}
                     />
+                    {urlError && (
+                        <p className="text-[10px] text-[#e7c9cd]">{urlError}</p>
+                    )}
                     <div className="flex gap-2">
                         <button
                             onClick={add}
-                            className="bg-gradient-to-r from-[#06B6D4] to-[#0891B2] text-white px-3 py-1.5 rounded text-xs font-medium flex-1"
+                            disabled={!canAdd}
+                            className={`px-3 py-1.5 rounded text-xs font-medium flex-1 transition-colors ${canAdd
+                                    ? 'bg-gradient-to-r from-[#5d7b69] to-[#9bc1a3] text-[#0d1b2a]'
+                                    : 'bg-[#415a77] text-[#778da9] cursor-not-allowed'
+                                }`}
                         >
                             Save
                         </button>
@@ -222,8 +286,9 @@ export function LinksCard({ items, onChange, filter }: Props) {
                                 setAdding(false);
                                 setName('');
                                 setUrl('');
+                                setUrlError('');
                             }}
-                            className="bg-[#1F2235] text-white px-3 py-1.5 rounded text-xs"
+                            className="bg-[#415a77] text-[#e0e1dd] px-3 py-1.5 rounded text-xs"
                         >
                             Cancel
                         </button>
@@ -232,7 +297,7 @@ export function LinksCard({ items, onChange, filter }: Props) {
             ) : (
                 <button
                     onClick={() => setAdding(true)}
-                    className="mt-3 text-xs text-[#06B6D4] hover:text-[#22D3EE] transition-colors flex items-center gap-1"
+                    className="mt-3 text-xs text-[#778da9] hover:text-[#e0e1dd] transition-colors flex items-center gap-1"
                 >
                     <Plus size={12} /> Add link
                 </button>

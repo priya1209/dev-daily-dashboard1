@@ -102,7 +102,7 @@ export function DailyFocusCard({
         <DashboardCard
             title="Daily Focus"
             icon={<Target size={14} />}
-            accent="#5149E5"
+            accent="#7ea8be"
             showPlusIcon
             onPlus={() => setAdding(true)}
             rightSlot={
@@ -111,15 +111,15 @@ export function DailyFocusCard({
                         <button
                             onClick={() => onChecklistEnabledChange(!checklistEnabled)}
                             className={`text-[10px] px-2 py-1 rounded border flex items-center gap-1 transition-colors ${checklistEnabled
-                                ? 'border-[#5149E5]/60 text-[#C6C1FF] bg-[#5149E5]/15'
-                                : 'border-[#2D2D3A] text-[#A0A0B0] hover:text-white'
+                                ? 'border-[#778da9]/60 text-[#e0e1dd] bg-[#778da9]/15'
+                                : 'border-[#415a77] text-[#778da9] hover:text-[#e0e1dd]'
                                 }`}
                         >
                             <ClipboardCheck size={11} />
                             Checklist {checklistEnabled ? 'on' : 'off'}
                         </button>
-                        <div className="pointer-events-none absolute right-0 top-full mt-2 w-44 rounded-lg border border-[#2D2D3A] bg-[#0B1020] p-3 text-[10px] text-[#A0A0B0] opacity-0 shadow-xl transition-opacity group-hover/checklist:opacity-100">
-                            <p className="mb-2 text-[#C6C1FF] uppercase tracking-wide">
+                        <div className="pointer-events-none absolute right-0 top-full mt-2 w-44 rounded-lg border border-[#778da9]/45 bg-[#778da9]/12 p-3 text-[10px] text-[#cdd6e2] opacity-0 shadow-xl transition-opacity group-hover/checklist:opacity-100">
+                            <p className="mb-2 text-[#e0e1dd] uppercase tracking-wide">
                                 Checklist preview
                             </p>
                             <ul className="space-y-1">
@@ -130,16 +130,16 @@ export function DailyFocusCard({
                             </ul>
                         </div>
                     </div>
-                    <span className="text-[10px] font-mono text-[#A0A0B0]">
+                    <span className="text-[10px] font-mono text-[#778da9]">
                         {completed}/{items.length}
                     </span>
                 </div>
             }
         >
             <div className="mb-3">
-                <div className="h-1 w-full bg-[#1F2235] rounded-full overflow-hidden">
+                <div className="h-1 w-full bg-[#415a77] rounded-full overflow-hidden">
                     <div
-                        className="h-full bg-gradient-to-r from-[#5149E5] to-[#8B5CF6] transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-[#778da9] to-[#9bc1a3] transition-all duration-500"
                         style={{ width: `${pct}%` }}
                     />
                 </div>
@@ -148,20 +148,20 @@ export function DailyFocusCard({
                 {filtered.map((item, idx) => (
                     <div
                         key={item.id}
-                        className="rounded-lg px-2 py-1.5 hover:bg-[#0F1428] transition-colors"
+                        className="rounded-lg px-2 py-1.5 hover:bg-[#1b263b] transition-colors"
                     >
                         <div className="flex items-center gap-3 group">
                             <button
                                 onClick={() => toggle(item.id)}
                                 className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${item.done
-                                        ? 'bg-[#5149E5] border-[#5149E5]'
-                                        : 'border-[#3D3D4A] hover:border-[#5149E5]'
+                                        ? 'bg-[#9bc1a3] border-[#9bc1a3]'
+                                        : 'border-[#778da9] hover:border-[#778da9]'
                                     }`}
                                 aria-label="toggle done"
                             >
-                                {item.done && <Check size={10} className="text-white" />}
+                                {item.done && <Check size={10} className="text-[#e0e1dd]" />}
                             </button>
-                            <span className="text-[11px] text-[#5149E5] font-mono w-5">
+                            <span className="text-[11px] text-[#778da9] font-mono w-5">
                                 {String(idx + 1).padStart(2, '0')}
                             </span>
                             {editingId === item.id ? (
@@ -174,19 +174,19 @@ export function DailyFocusCard({
                                             if (e.key === 'Escape') setEditingId(null);
                                         }}
                                         autoFocus
-                                        className="flex-1 bg-[#0B1020] text-white px-2 py-1 rounded text-sm border border-[#5149E5] focus:outline-none"
+                                        className="flex-1 bg-[#1b263b] text-[#e0e1dd] px-2 py-1 rounded text-sm border border-[#778da9] focus:outline-none"
                                     />
-                                    <button onClick={saveEdit} className="text-emerald-400 hover:text-emerald-300">
+                                    <button onClick={saveEdit} className="text-[#9bc1a3] hover:text-[#cfe0d2]">
                                         <Check size={14} />
                                     </button>
-                                    <button onClick={() => setEditingId(null)} className="text-red-400 hover:text-red-300">
+                                    <button onClick={() => setEditingId(null)} className="text-[#c38d94] hover:text-[#e7c9cd]">
                                         <X size={14} />
                                     </button>
                                 </div>
                             ) : (
                                 <>
                                     <span
-                                        className={`text-sm flex-1 ${item.done ? 'text-[#6A6A78] line-through' : 'text-white'
+                                        className={`text-sm flex-1 ${item.done ? 'text-[#415a77] line-through' : 'text-[#e0e1dd]'
                                             }`}
                                     >
                                         {item.text}
@@ -197,13 +197,13 @@ export function DailyFocusCard({
                                                 setEditingId(item.id);
                                                 setEditText(item.text);
                                             }}
-                                            className="text-[#A0A0B0] hover:text-white p-1 rounded hover:bg-[#1F2235]"
+                                            className="text-[#778da9] hover:text-[#e0e1dd] p-1 rounded hover:bg-[#415a77]"
                                         >
                                             <Pencil size={12} />
                                         </button>
                                         <button
                                             onClick={() => remove(item.id)}
-                                            className="text-[#A0A0B0] hover:text-red-400 p-1 rounded hover:bg-[#1F2235]"
+                                            className="text-[#778da9] hover:text-[#e7c9cd] p-1 rounded hover:bg-[#415a77]"
                                         >
                                             <Trash2 size={12} />
                                         </button>
@@ -213,12 +213,12 @@ export function DailyFocusCard({
                         </div>
 
                         {pendingDoneId === item.id && (
-                            <div className="mt-2 ml-8 rounded-lg border border-[#2D2D3A] bg-[#0B1020] p-3">
-                                <p className="text-[11px] text-[#C6C1FF] mb-2">
+                            <div className="mt-2 ml-8 rounded-lg border border-[#778da9]/45 bg-[#778da9]/10 p-3">
+                                <p className="text-[11px] text-[#e0e1dd] mb-2">
                                     Optional code smell checklist before mark done:
                                 </p>
                                 <div className="grid grid-cols-2 gap-2 mb-3">
-                                    <label className="text-xs text-[#A0A0B0] flex items-center gap-1.5">
+                                    <label className="text-xs text-[#778da9] flex items-center gap-1.5">
                                         <input
                                             type="checkbox"
                                             checked={checks.tests}
@@ -226,7 +226,7 @@ export function DailyFocusCard({
                                         />
                                         Tests added
                                     </label>
-                                    <label className="text-xs text-[#A0A0B0] flex items-center gap-1.5">
+                                    <label className="text-xs text-[#778da9] flex items-center gap-1.5">
                                         <input
                                             type="checkbox"
                                             checked={checks.types}
@@ -234,7 +234,7 @@ export function DailyFocusCard({
                                         />
                                         Types safe
                                     </label>
-                                    <label className="text-xs text-[#A0A0B0] flex items-center gap-1.5">
+                                    <label className="text-xs text-[#778da9] flex items-center gap-1.5">
                                         <input
                                             type="checkbox"
                                             checked={checks.edges}
@@ -242,7 +242,7 @@ export function DailyFocusCard({
                                         />
                                         Edge cases checked
                                     </label>
-                                    <label className="text-xs text-[#A0A0B0] flex items-center gap-1.5">
+                                    <label className="text-xs text-[#778da9] flex items-center gap-1.5">
                                         <input
                                             type="checkbox"
                                             checked={checks.rollback}
@@ -252,7 +252,7 @@ export function DailyFocusCard({
                                     </label>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <span className="text-[10px] text-[#6A6A78] font-mono">
+                                    <span className="text-[10px] text-[#415a77] font-mono">
                                         {Object.values(checks).filter(Boolean).length}/4 checked
                                     </span>
                                     <div className="flex gap-2">
@@ -262,7 +262,7 @@ export function DailyFocusCard({
                                                 setPendingDoneId(null);
                                                 setChecks(initialChecklist);
                                             }}
-                                            className="text-xs px-2 py-1 rounded bg-[#1F2235] text-white"
+                                            className="text-xs px-2 py-1 rounded bg-[#415a77] text-[#e0e1dd]"
                                         >
                                             Skip checklist
                                         </button>
@@ -272,7 +272,7 @@ export function DailyFocusCard({
                                                 setPendingDoneId(null);
                                                 setChecks(initialChecklist);
                                             }}
-                                            className="text-xs px-2 py-1 rounded bg-[#5149E5] text-white"
+                                            className="text-xs px-2 py-1 rounded bg-[#9bc1a3] text-[#0d1b2a]"
                                         >
                                             Mark done
                                         </button>
@@ -297,9 +297,9 @@ export function DailyFocusCard({
                             }}
                             autoFocus
                             placeholder="What's the focus?"
-                            className="flex-1 bg-[#0B1020] text-white px-2 py-1 rounded text-sm border border-[#5149E5] focus:outline-none"
+                            className="flex-1 bg-[#1b263b] text-[#e0e1dd] px-2 py-1 rounded text-sm border border-[#778da9] focus:outline-none"
                         />
-                        <button onClick={add} className="text-emerald-400 hover:text-emerald-300">
+                        <button onClick={add} className="text-[#9bc1a3] hover:text-[#cfe0d2]">
                             <Check size={14} />
                         </button>
                         <button
@@ -307,7 +307,7 @@ export function DailyFocusCard({
                                 setAdding(false);
                                 setDraft('');
                             }}
-                            className="text-red-400 hover:text-red-300"
+                            className="text-[#c38d94] hover:text-[#e7c9cd]"
                         >
                             <X size={14} />
                         </button>
@@ -315,14 +315,14 @@ export function DailyFocusCard({
                 ) : (
                     <button
                         onClick={() => setAdding(true)}
-                        className="text-xs text-[#5149E5] hover:text-[#8B5CF6] transition-colors flex items-center gap-1 pt-1"
+                        className="text-xs text-[#778da9] hover:text-[#e0e1dd] transition-colors flex items-center gap-1 pt-1"
                     >
                         <Plus size={12} /> Add focus item
                     </button>
                 )}
 
                 {items.length === 0 && !adding && (
-                    <p className="text-xs text-[#6A6A78] italic">No focus items yet. Set goals for the day.</p>
+                    <p className="text-xs text-[#415a77] italic">No focus items yet. Set goals for the day.</p>
                 )}
             </div>
         </DashboardCard>
